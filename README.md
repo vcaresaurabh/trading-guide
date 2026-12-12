@@ -17,18 +17,19 @@ Then open http://localhost:3000.
 
 If Bybit cannot be reached, the page says so and offers **demo data**: generated candles that behave like a market but are not real prices. You can also force it with http://localhost:3000/?demo=1 and switch back with `?demo=0`.
 
-## What works now (stage 1 of 6)
+## What works now (stage 2 of 6)
 
 | Page | State |
 | --- | --- |
 | Today (`/`) | Live. Verdict light from three fixed checks, three coin cards with trend per timeframe, funding, open interest, live liquidations, fear and greed, sessions in your local time, key levels, plain-words summary |
 | Live chart (`/chart`) | Live. Candles with EMA 20, VWAP, labelled tops and bottoms, breaks of structure, open gaps, floors and ceilings, numbered notes, two "what next" paths |
-| Academy, Playbooks, Replay, Paper trading, Journal, Tools, Settings | Placeholder pages that say what is planned. The designs are final on the design canvas |
+| Tools and glossary (`/tools`) | Working. Position size, liquidation price and edge calculators, searchable glossary |
+| Academy, Playbooks, Replay, Paper trading, Journal, Settings | Placeholder pages that say what is planned. The designs are final on the design canvas |
 
 ## Build stages
 
-1. Live data, analysis engine, Today, Live chart (this stage)
-2. Tools and glossary
+1. Live data, analysis engine, Today, Live chart (done)
+2. Tools and glossary (done)
 3. Academy: 8 levels, 64 lessons
 4. Playbooks, backtest numbers, Replay
 5. Paper trading and Journal

@@ -134,11 +134,11 @@ export function Sidebar() {
       </div>
       <div className="mt-auto hidden flex-col gap-2 rounded-[14px] border border-line bg-panel p-3.5 md:flex">
         <span className="label">Build progress</span>
-        <div className="font-semibold">Stage 1 of 6</div>
+        <div className="font-semibold">Stage 2 of 6</div>
         <div className="h-1.5 rounded-full bg-[#E4DFF7]">
-          <div className="h-1.5 w-1/6 rounded-full bg-accent" />
+          <div className="h-1.5 w-2/6 rounded-full bg-accent" />
         </div>
-        <div className="text-xs text-body">Live data, Today and Live chart work. Lessons, playbooks, replay, paper trading and the journal come next.</div>
+        <div className="text-xs text-body">Live data, Today, Live chart and Tools work. Lessons, playbooks, replay, paper trading and the journal come next.</div>
       </div>
     </nav>
   );
