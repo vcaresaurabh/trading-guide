@@ -38,7 +38,8 @@ export function TodayScreen() {
         trend15m: a15?.trend ?? null,
         trend1h,
         volRatio: a15 ? volatilityRatio(a15.atr14) : null,
-        fundingRate: ticker && Number.isFinite(ticker.fundingRate) ? ticker.fundingRate : null,
+        // While open interest is still loading, hold the crowd check back instead of calling it balanced too early.
+        fundingRate: oi !== undefined && ticker && Number.isFinite(ticker.fundingRate) ? ticker.fundingRate : null,
         oiChange24h: oi?.change24h ?? null,
       }),
     [a15, trend1h, ticker, oi],
@@ -71,7 +72,7 @@ export function TodayScreen() {
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <BehindThePrice symbol={symbol} ticker={ticker} oi={oi} demo={demo} live={live} />
+        <BehindThePrice symbol={symbol} ticker={ticker} oi={oi ?? null} demo={demo} live={live} />
         <SessionsCard now={now} />
       </div>
 

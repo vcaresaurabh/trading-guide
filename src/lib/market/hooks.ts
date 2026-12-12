@@ -46,9 +46,13 @@ export function useNow(everyMs = 30_000): Date | null {
   return now;
 }
 
-/** Fetch JSON from one of our own API routes, refreshed on an interval. Null while loading or on error. */
-export function usePolled<T>(url: string | null, everyMs: number): T | null {
-  const [data, setData] = useState<T | null>(null);
+/**
+ * Fetch JSON from one of our own API routes, refreshed on an interval.
+ * Returns undefined while the first answer for this URL is still loading,
+ * null when there is no URL or the request failed, and the data otherwise.
+ */
+export function usePolled<T>(url: string | null, everyMs: number): T | null | undefined {
+  const [state, setState] = useState<{ url: string; data: T | null } | null>(null);
   useEffect(() => {
     if (!url) return;
     let alive = true;
@@ -57,9 +61,9 @@ export function usePolled<T>(url: string | null, everyMs: number): T | null {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) throw new Error(String(res.status));
         const body = (await res.json()) as T;
-        if (alive) setData(body);
+        if (alive) setState({ url, data: body });
       } catch {
-        if (alive) setData(null);
+        if (alive) setState({ url, data: null });
       }
     };
     void load();
@@ -69,5 +73,6 @@ export function usePolled<T>(url: string | null, everyMs: number): T | null {
       clearInterval(id);
     };
   }, [url, everyMs]);
-  return data;
+  if (!url) return null;
+  return state && state.url === url ? state.data : undefined;
 }
