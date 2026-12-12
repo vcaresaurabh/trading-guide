@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trading Academy
 
-## Getting Started
+A learning portal for trading Bitcoin, Ethereum and Solana by hand. It reads live public prices from Bybit, explains what the chart is showing in plain words, and (in later stages) teaches lessons, strategy playbooks, replay, paper trading and a graded journal.
 
-First, run the development server:
+It is read-only. There is no exchange API key anywhere in this project and no code that can place an order.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If Bybit cannot be reached, the page says so and offers **demo data**: generated candles that behave like a market but are not real prices. You can also force it with http://localhost:3000/?demo=1 and switch back with `?demo=0`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What works now (stage 1 of 6)
 
-## Learn More
+| Page | State |
+| --- | --- |
+| Today (`/`) | Live. Verdict light from three fixed checks, three coin cards with trend per timeframe, funding, open interest, live liquidations, fear and greed, sessions in your local time, key levels, plain-words summary |
+| Live chart (`/chart`) | Live. Candles with EMA 20, VWAP, labelled tops and bottoms, breaks of structure, open gaps, floors and ceilings, numbered notes, two "what next" paths |
+| Academy, Playbooks, Replay, Paper trading, Journal, Tools, Settings | Placeholder pages that say what is planned. The designs are final on the design canvas |
 
-To learn more about Next.js, take a look at the following resources:
+## Build stages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Live data, analysis engine, Today, Live chart (this stage)
+2. Tools and glossary
+3. Academy: 8 levels, 64 lessons
+4. Playbooks, backtest numbers, Replay
+5. Paper trading and Journal
+6. AI coach (Claude API) and Settings
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How it is put together
 
-## Deploy on Vercel
+```
+src/app/                  pages and API routes (Next.js App Router)
+src/app/api/bybit/        server-side calls to Bybit's public REST API
+src/app/api/sentiment/    Fear & Greed Index from alternative.me
+src/lib/market/           live data: WebSocket feed, hooks, demo data
+src/lib/engine/           analysis: EMA, ATR, VWAP, swings, structure, gaps, levels, verdict
+src/components/           screens and shared UI
+tests/                    unit tests for the engine
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Data sources:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Candles history: `GET /v5/market/kline` (Bybit public REST), through `/api/bybit/kline`
+- Live prices, candles and liquidations: `wss://stream.bybit.com/v5/public/linear`, straight from the browser
+- Open interest: `GET /v5/market/open-interest`, through `/api/bybit/open-interest`
+- Fear and greed: `https://api.alternative.me/fng/`, through `/api/sentiment`
+
+The explanations on screen come from fixed rules in `src/lib/engine/analysis.ts`, not from an AI. Each rule is documented where it is defined.
+
+## Commands
+
+```bash
+npm run dev        # development server
+npm run build      # production build
+npm start          # run the production build
+npm test           # engine unit tests
+npm run typecheck  # TypeScript
+npm run lint       # ESLint
+```
+
+## Notes
+
+- For learning only. Nothing in this project is financial advice.
+- Session times ignore daylight saving in Europe and the US, so London and New York can be off by one hour for part of the year.
+- Liquidations are counted from the moment the page is opened. Bybit does not publish a 24-hour total on its public feed.
