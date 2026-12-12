@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# what the portal remembers on this computer (progress, later paper trades)
+/data/

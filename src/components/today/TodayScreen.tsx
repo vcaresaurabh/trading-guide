@@ -167,9 +167,9 @@ function AcademyCard() {
           Higher low
         </text>
       </svg>
-      <p className="text-[13px] text-body">The lessons that explain everything on this page are built in stage 3. The live chart already labels these points for you.</p>
+      <p className="text-[13px] text-body">Level 1 is ready: nine short lessons on candles, orders, leverage and costs. This idea is taught in Level 2, which is being written next.</p>
       <Link href="/academy" className="btn btn-secondary mt-auto">
-        See what the Academy will cover
+        Open the Academy
       </Link>
     </section>
   );

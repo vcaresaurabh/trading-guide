@@ -187,7 +187,7 @@ export function LiveChartScreen() {
               </div>
             ))}
             <Link href="/academy" className="mt-auto text-[13px] font-semibold">
-              The Academy will teach each of these ideas
+              Learn the basics behind these in the Academy
             </Link>
           </section>
         </aside>
