@@ -8,6 +8,10 @@ It is read-only. There is no exchange API key anywhere in this project and no co
 
 You need [Node.js](https://nodejs.org) 20.9 or newer.
 
+On Windows, double-click `start.bat`. It installs the packages, starts the portal and opens it in your browser.
+
+Or from a terminal:
+
 ```bash
 npm install
 npm run dev
